@@ -1,0 +1,28 @@
+{
+    "cmake.cmakePath": "cube-cmake",
+    "cmake.defaultConfigurePreset": "Release",
+    "cmake.defaultBuildPreset": "Release",
+    "cmake.defaultTestPreset": "Release",
+    "cmake.configureArgs": [
+        "-DCMAKE_COMMAND=cube-cmake"
+    ],
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+    "stm32cube-ide-clangd.path": "cube",
+    "stm32cube-ide-clangd.arguments": [
+        "starm-clangd",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/13.3.1+st.9/bin/arm-none-eabi-gcc.exe",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/13.3.1+st.9/bin/arm-none-eabi-g++.exe"
+    ],
+
+    // If STM32Cube Core gets stuck on "Activating extensions", it is commonly
+    // waiting on network-backed pack/PDSC sync. These settings keep VS Code usable
+    // and are safe for local build+debug workflows.
+    //"stm32cube-ide-core.enableOfflineMode": true,
+    //"stm32cube-ide-core.synchronizePdscRepositoriesOnStartup": false,
+
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python-envs.pythonProjects": []
+}

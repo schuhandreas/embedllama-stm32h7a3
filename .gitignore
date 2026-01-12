@@ -1,0 +1,49 @@
+# Build artifacts
+build/
+**/build/
+cmake-build-*/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# Toolchain outputs (if they appear outside build/)
+*.elf
+*.hex
+*.map
+*.lst
+*.su
+*.d
+
+# Downloaded model assets (keep weights/README.md tracked)
+weights/*.bin
+weights/*.o
+weights/*.obj
+
+# Local IDE/tool state (do not publish)
+.settings/
+.tmp_st_extensions/
+.conda/
+.metadata/
+
+# VS Code: keep shared config, ignore local overrides/caches
+.vscode/settings.local.json
+.vscode/.cache/
+
+# IDE metadata (user-specific)
+*.code-workspace
+.project
+.cproject
+*.launch
+
+# CMake local user presets
+CMakeUserPresets.json
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+
+# Optional editor tooling (uncomment if you want to keep these local only)
+# .vscode/
+# .clangd
+# .mxproject

@@ -1,0 +1,94 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+		    "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+            "cacheVariables": {
+            }
+        },
+        {
+            "name": "Debug",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "Release",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ReleaseFastMath",
+            "inherits": "Release",
+            "cacheVariables": {
+                "LLAMA_FAST_MATH": "ON"
+            }
+        },
+        {
+            "name": "ReleaseCmsisProbe",
+            "inherits": "Release",
+            "cacheVariables": {
+                "LLAMA_CMSIS_DSP_PROBE": "ON"
+            }
+        },
+        {
+            "name": "ReleaseCmsisDsp",
+            "inherits": "Release",
+            "cacheVariables": {
+                "LLAMA_USE_CMSIS_DSP": "ON"
+            }
+        },
+        {
+            "name": "ReleaseCmsisDspFull",
+            "inherits": "Release",
+            "cacheVariables": {
+                "LLAMA_USE_CMSIS_DSP": "ON",
+                "LLAMA_CMSIS_DSP_FULL": "ON"
+            }
+        },
+        {
+            "name": "ReleaseFastMathCmsisDsp",
+            "inherits": "ReleaseFastMath",
+            "cacheVariables": {
+                "LLAMA_USE_CMSIS_DSP": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug",
+            "configurePreset": "Debug"
+        },
+        {
+            "name": "Release",
+            "configurePreset": "Release"
+        },
+        {
+            "name": "ReleaseFastMath",
+            "configurePreset": "ReleaseFastMath"
+        },
+        {
+            "name": "ReleaseCmsisProbe",
+            "configurePreset": "ReleaseCmsisProbe"
+        },
+        {
+            "name": "ReleaseCmsisDsp",
+            "configurePreset": "ReleaseCmsisDsp"
+        },
+        {
+            "name": "ReleaseCmsisDspFull",
+            "configurePreset": "ReleaseCmsisDspFull"
+        },
+        {
+            "name": "ReleaseFastMathCmsisDsp",
+            "configurePreset": "ReleaseFastMathCmsisDsp"
+        }
+    ]
+}
